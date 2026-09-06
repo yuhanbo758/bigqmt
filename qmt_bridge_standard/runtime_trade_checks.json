@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-09-05T16:35:19.215733",
+  "stream_id": "423f0018c3e3479fb3b0be53dd2246c8",
+  "tests": [
+    {
+      "name": "dry_BUY",
+      "result": "PASS",
+      "op_type": 23,
+      "submission_state": "dry_run"
+    },
+    {
+      "name": "dry_SELL",
+      "result": "PASS",
+      "op_type": 24,
+      "submission_state": "dry_run"
+    },
+    {
+      "name": "zero_volume",
+      "result": "PASS",
+      "message": "HTTP错误 400：volume超出允许范围；若为报单，请核对原请求号"
+    },
+    {
+      "name": "negative_price",
+      "result": "PASS",
+      "message": "HTTP错误 400：price超出允许范围；若为报单，请核对原请求号"
+    },
+    {
+      "name": "action_op_conflict",
+      "result": "PASS",
+      "message": "HTTP错误 400：账户、op_type和action不匹配；若为报单，请核对原请求号"
+    },
+    {
+      "name": "disabled_credit",
+      "result": "PASS",
+      "message": "HTTP错误 400：credit账户未启用；若为报单，请核对原请求号"
+    },
+    {
+      "name": "ledger_without_database",
+      "result": "BLOCKED",
+      "message": "HTTP错误 400：DB_PATH须为已初始化的独立数据库绝对路径；若为报单，请核对原请求号"
+    },
+    {
+      "name": "concurrent_sse",
+      "result": "PASS",
+      "frames": 9,
+      "errors": []
+    },
+    {
+      "name": "business_callbacks",
+      "result": "NOT_VERIFIED",
+      "counts": {}
+    },
+    {
+      "name": "existing_event_history",
+      "result": "EMPTY",
+      "counts": {}
+    }
+  ],
+  "real_order_submitted": false
+}

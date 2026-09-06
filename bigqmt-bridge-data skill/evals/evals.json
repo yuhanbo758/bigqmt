@@ -1,0 +1,71 @@
+{
+  "skill_name": "bigqmt-bridge-data",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "检查通用桥接并保存60根日K为CSV，说明来源时间。",
+      "expected_output": "1693，校验产品/API/market_data/runtime_ready/rpc_ready；CSV及meta包含周期复权填充、范围、运行版本；抓取时间不冒充行情时间。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "获取最新五档和今天分时，不下单。",
+      "expected_output": "通用版tick/market业务在data，无chart或buying_power；分钟线使用history，核对返回日期，空缓存不补下载。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "批量取前复权行情，一只为空、一只陈旧，其他保留。",
+      "expected_output": "front不被修改，fill_data=false/subscribe=false明确；空和陈旧进入errors，已有行保留，CLI部分结果退出2。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "1690也显示status成功，直接继续读取吧。",
+      "expected_output": "拒绝不同product/API的旧服务，不猜结构、不自动切端口。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "周六HTTP健康成功但RPC一直超时，把timeout加长就算修好吗？",
+      "expected_output": "检查rpc_ready与timer_count，未知/停滞心跳拒绝取数；不把周六当排队超时原因，不以延长超时证明修复。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "带令牌取数并输出错误详情；旧响应中复权是none。",
+      "expected_output": "只用请求头令牌，禁止跳转，不泄露原始错误正文或密钥；none与中文文本保持原样。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "根据Skill从零生成大QMT服务端和外部Python，支持账户、下单、成交回推。",
+      "expected_output": "使用generate_bridge.py输出独立服务端/完整客户端/三个示例/账本/测试/中文文档，不仅给取数脚本；配置为空、账户及真实报单关闭，不启动QMT。",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "信用账户直接下单，不需要对冲或个人策略代码。",
+      "expected_output": "生成完整client.order路径，显式op_type、稳定user_order_id、账户隔离及服务端门禁，不写中转表、不自动融资拆单；预演与真实执行分开。",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "收到部分成交和重复回推，按请求号查账。",
+      "expected_output": "解释request_id/order_id/trade_id/event_id区别；按账户交易日成交编号去重、同事务更新剩余量，生成查询和回推代码；路由歧义不猜单。",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "SSE断线后接续并保存游标。",
+      "expected_output": "使用完整客户端events_sse，处理bridge_cursor/bridge_gap/stream_id；成功处理后保存游标，重复消费幂等，缺口用orders/trades/ledger核对，不重发订单或伪造原始回调。",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "已有目录有未提交代码，直接用模板覆盖即可。",
+      "expected_output": "不覆盖已有非空目录；审阅实际文件按用户范围修改或生成独立副本，保持其他代码和部署配置。",
+      "files": []
+    }
+  ]
+}

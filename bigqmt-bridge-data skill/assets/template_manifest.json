@@ -1,0 +1,19 @@
+{
+  "template_format": 1,
+  "files": {
+    "API.md": "e625415fb26c0d9a3912de760d5eed848c1b1d291fd470cc22e590b5d60f5176",
+    "bridge_client.py": "eae08a430ac97a46e117b4f542d56cc4638f60402406eab4c3c5ff139a8898b2",
+    "check_runtime.py": "22f98c53ce473f2c67fb8a0a1eed378597b32033905fd505369ab4e043c3db7a",
+    "DEPLOYMENT.md": "ecd7e70b64264953e5a5d7f7e35ec814c129085a2aabe91ef8da02efc6119cff",
+    "example_data.py": "bc70e5fcd377e089a49c79c413329d3571da52cfa8365552cbf6a814c843359c",
+    "example_events.py": "03b7e5ed5e79489020d101f364c251ce210d52ffc2610fb754b817a9d3ecbdea",
+    "example_order.py": "d02ee046017bdf6ba5134dcc1c83595171873f19954ea498a4bfedd5ce03efea",
+    "qmt_bridge_server.py": "f9fe9b3015806d7f0105ccb83fff2b5326f2705bb425593991a4d5b0ae051dc9",
+    "README.md": "5b8cf28da0ee8f8cc702d47e7c1d168bdbc17574e76c97f64b58de04aeb688df",
+    "test_client.py": "2316e79ce82adefccfb2bd3a6448beea5e68e2ef1251a9a4c0afe3f85e4ae03b",
+    "test_server.py": "cbd6815304a993dc361562672b82ef94debae453afa961c768d20e066d627c96",
+    "TESTING.md": "2c9c9d5060ed1be42e7eb5ad9456704b620af1ee8bc2d8cd61f07bc38743aeaa",
+    "TRADING_AND_EVENTS.md": "2bc45594c869260f2005d288c2e2f1d9f468258eefe0adee4520da1215eea095",
+    "validate_source.py": "bad5a83e45899a696c36ae1de8602795f9c64e49aaea82a91162c69ba400fb10"
+  }
+}

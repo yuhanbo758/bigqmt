@@ -1,0 +1,161 @@
+{
+  "checked_at": "2026-09-05T16:34:23.994603",
+  "weekday": 5,
+  "checks": [
+    {
+      "name": "health",
+      "result": "PASS",
+      "source_version": "20260905.standard.2"
+    },
+    {
+      "name": "tick:000001.SH",
+      "result": "PASS",
+      "time": null,
+      "last_price": 3930.12,
+      "bid_levels": 5,
+      "ask_levels": 5
+    },
+    {
+      "name": "tick:600000.SH",
+      "result": "PASS",
+      "time": null,
+      "last_price": 9.43,
+      "bid_levels": 5,
+      "ask_levels": 5
+    },
+    {
+      "name": "tick:510300.SH",
+      "result": "PASS",
+      "time": null,
+      "last_price": 4.616,
+      "bid_levels": 5,
+      "ask_levels": 5
+    },
+    {
+      "name": "history:600000.SH:1d",
+      "result": "PASS",
+      "rows": 10,
+      "first_time": "20260824",
+      "last_time": "20260904"
+    },
+    {
+      "name": "history:510300.SH:5m",
+      "result": "FAIL",
+      "rows": 0,
+      "first_time": null,
+      "last_time": null
+    },
+    {
+      "name": "assets:normal",
+      "result": "PASS",
+      "rows": 1
+    },
+    {
+      "name": "positions:normal",
+      "result": "PASS",
+      "rows": 32
+    },
+    {
+      "name": "orders:normal",
+      "result": "PASS",
+      "rows": 0
+    },
+    {
+      "name": "trades:normal",
+      "result": "PASS",
+      "rows": 0
+    },
+    {
+      "name": "dry_run:normal",
+      "result": "PASS",
+      "submission_state": "dry_run"
+    },
+    {
+      "name": "order_guard:normal",
+      "result": "PASS",
+      "message": "HTTP错误 400：真实报单需要服务端开关及LIVE_ORDER确认；若为报单，请核对原请求号"
+    },
+    {
+      "name": "events_long_poll",
+      "result": "PASS",
+      "events": 0,
+      "history_truncated": false
+    },
+    {
+      "name": "events_sse",
+      "result": "PASS",
+      "frames": 4,
+      "business_events": 0,
+      "message": "连接正常不等于收到委托或成交回调"
+    },
+    {
+      "name": "real_fill_callback",
+      "result": "NOT_VERIFIED",
+      "message": "本检查不发起真实可成交订单，未证明柜台成交及落账"
+    }
+  ],
+  "real_order_submitted": false,
+  "health": {
+    "status": "success",
+    "data": null,
+    "product": "qmt_bridge_standard",
+    "api_version": 1,
+    "source_version": "20260905.standard.2",
+    "capabilities": [
+      "market_data",
+      "account_query",
+      "direct_order",
+      "trade_ledger",
+      "events_long_poll",
+      "events_sse"
+    ],
+    "runtime_ready": true,
+    "accounts": [
+      "normal"
+    ],
+    "live_orders_enabled": false,
+    "ledger_configured": false,
+    "stream_id": "423f0018c3e3479fb3b0be53dd2246c8",
+    "timer_registered": true,
+    "timer_count": 22,
+    "last_timer_at": "2026-09-05 16:34:24",
+    "last_callback_at": "2026-09-05 16:34:24",
+    "rpc_queue_size": 0,
+    "rpc_ready": true,
+    "port": 1693
+  },
+  "bridge_log_tail": [
+    "[qmt_bridge_standard] 20260905.standard.1 port=1693",
+    "[qmt_bridge_standard] init timer_registered=True accounts=[] live=False",
+    "[qmt_bridge_standard] first_timer_callback 2026-09-05 16:25:22",
+    "[qmt_bridge_standard] init timer_registered=True accounts=[] live=False",
+    "[qmt_bridge_standard] 20260905.standard.2 port=1693",
+    "[qmt_bridge_standard] first_timer_callback 2026-09-05 16:27:12",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] init timer_registered=True accounts=['normal'] live=False",
+    "[qmt_bridge_standard] 20260905.standard.2 port=1693",
+    "[qmt_bridge_standard] first_timer_callback 2026-09-05 16:34:03",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /assets success",
+    "[qmt_bridge_standard] RPC /positions success",
+    "[qmt_bridge_standard] RPC /orders success",
+    "[qmt_bridge_standard] RPC /trades success",
+    "[qmt_bridge_standard] RPC /trade/order success",
+    "[qmt_bridge_standard] RPC /trade/order error: 真实报单需要服务端开关及LIVE_ORDER确认"
+  ],
+  "overall": "FAIL",
+  "workspace_source_sha256": "f9fe9b3015806d7f0105ccb83fff2b5326f2705bb425593991a4d5b0ae051dc9"
+}

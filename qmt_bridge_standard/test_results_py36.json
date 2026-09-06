@@ -1,0 +1,19 @@
+{
+  "python_version": "3.6.8",
+  "standalone_copy": true,
+  "tests": 75,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "source_sha256": {
+    "bridge_client.py": "eae08a430ac97a46e117b4f542d56cc4638f60402406eab4c3c5ff139a8898b2",
+    "check_runtime.py": "22f98c53ce473f2c67fb8a0a1eed378597b32033905fd505369ab4e043c3db7a",
+    "example_data.py": "bc70e5fcd377e089a49c79c413329d3571da52cfa8365552cbf6a814c843359c",
+    "example_events.py": "03b7e5ed5e79489020d101f364c251ce210d52ffc2610fb754b817a9d3ecbdea",
+    "example_order.py": "d02ee046017bdf6ba5134dcc1c83595171873f19954ea498a4bfedd5ce03efea",
+    "qmt_bridge_server.py": "f9fe9b3015806d7f0105ccb83fff2b5326f2705bb425593991a4d5b0ae051dc9",
+    "test_client.py": "77bbe0a1fddc7cde82cfc3615745cfd8cc08c9a428c258113ab3a7eb36dba224",
+    "test_server.py": "fe0d89bb6dfbed455e02ac769ccf08a915c0f883077b6f6d226a2bfb2834fdcb",
+    "validate_source.py": "bad5a83e45899a696c36ae1de8602795f9c64e49aaea82a91162c69ba400fb10"
+  }
+}

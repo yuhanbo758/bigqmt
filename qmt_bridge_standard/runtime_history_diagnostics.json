@@ -1,0 +1,42 @@
+[
+  {
+    "code": "510300.SH",
+    "period": "1d",
+    "rows": 5,
+    "first": {
+      "close": 4.685,
+      "time": "20260831"
+    },
+    "last": {
+      "close": 4.616,
+      "time": "20260904"
+    }
+  },
+  {
+    "code": "600000.SH",
+    "period": "5m",
+    "rows": 5,
+    "first": {
+      "close": 9.13,
+      "time": "20260820144000"
+    },
+    "last": {
+      "close": 9.11,
+      "time": "20260820150000"
+    }
+  },
+  {
+    "code": "000300.SH",
+    "period": "5m",
+    "rows": 0,
+    "first": null,
+    "last": null
+  },
+  {
+    "code": "510300.SH",
+    "period": "1m",
+    "rows": 0,
+    "first": null,
+    "last": null
+  }
+]

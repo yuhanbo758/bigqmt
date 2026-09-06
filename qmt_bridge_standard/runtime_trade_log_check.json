@@ -1,0 +1,43 @@
+{
+  "assets_rows": 1,
+  "asset_fields": {
+    "balance": "float",
+    "available": "float",
+    "market_value": "float",
+    "net_asset": "float"
+  },
+  "orders_rows_after": 0,
+  "trades_rows_after": 0,
+  "bridge_log_tail": [
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] init timer_registered=True accounts=['normal'] live=False",
+    "[qmt_bridge_standard] 20260905.standard.2 port=1693",
+    "[qmt_bridge_standard] first_timer_callback 2026-09-05 16:34:03",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /tick success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /history_data success",
+    "[qmt_bridge_standard] RPC /assets success",
+    "[qmt_bridge_standard] RPC /positions success",
+    "[qmt_bridge_standard] RPC /orders success",
+    "[qmt_bridge_standard] RPC /trades success",
+    "[qmt_bridge_standard] RPC /trade/order success",
+    "[qmt_bridge_standard] RPC /trade/order error: 真实报单需要服务端开关及LIVE_ORDER确认",
+    "[qmt_bridge_standard] RPC /trade/order success",
+    "[qmt_bridge_standard] RPC /trade/order success",
+    "[qmt_bridge_standard] RPC /trade/order error: volume超出允许范围",
+    "[qmt_bridge_standard] RPC /trade/order error: price超出允许范围",
+    "[qmt_bridge_standard] RPC /trade/order error: 账户、op_type和action不匹配",
+    "[qmt_bridge_standard] RPC /trade/order error: credit账户未启用",
+    "[qmt_bridge_standard] RPC /assets success",
+    "[qmt_bridge_standard] RPC /orders success",
+    "[qmt_bridge_standard] RPC /trades success"
+  ]
+}

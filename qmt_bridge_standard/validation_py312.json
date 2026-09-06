@@ -1,0 +1,57 @@
+{
+  "generated_utc": "2026-09-06T03:37:53.364345+00:00",
+  "python_version": "3.12.9",
+  "grammar_check": "ast_feature_version_3_6",
+  "native_python36": false,
+  "server_present": true,
+  "passed": true,
+  "files": [
+    {
+      "file": "bridge_client.py",
+      "passed": true,
+      "sha256": "eae08a430ac97a46e117b4f542d56cc4638f60402406eab4c3c5ff139a8898b2"
+    },
+    {
+      "file": "check_runtime.py",
+      "passed": true,
+      "sha256": "22f98c53ce473f2c67fb8a0a1eed378597b32033905fd505369ab4e043c3db7a"
+    },
+    {
+      "file": "example_data.py",
+      "passed": true,
+      "sha256": "bc70e5fcd377e089a49c79c413329d3571da52cfa8365552cbf6a814c843359c"
+    },
+    {
+      "file": "example_events.py",
+      "passed": true,
+      "sha256": "03b7e5ed5e79489020d101f364c251ce210d52ffc2610fb754b817a9d3ecbdea"
+    },
+    {
+      "file": "example_order.py",
+      "passed": true,
+      "sha256": "d02ee046017bdf6ba5134dcc1c83595171873f19954ea498a4bfedd5ce03efea"
+    },
+    {
+      "file": "qmt_bridge_server.py",
+      "passed": true,
+      "sha256": "f9fe9b3015806d7f0105ccb83fff2b5326f2705bb425593991a4d5b0ae051dc9",
+      "gbk_roundtrip": true,
+      "gbk_sha256": "625ff4d3db745e8b74d52831a9e4833cfc7103de48f664eaac14e8f307ca6cd9"
+    },
+    {
+      "file": "test_client.py",
+      "passed": true,
+      "sha256": "77bbe0a1fddc7cde82cfc3615745cfd8cc08c9a428c258113ab3a7eb36dba224"
+    },
+    {
+      "file": "test_server.py",
+      "passed": true,
+      "sha256": "fe0d89bb6dfbed455e02ac769ccf08a915c0f883077b6f6d226a2bfb2834fdcb"
+    },
+    {
+      "file": "validate_source.py",
+      "passed": true,
+      "sha256": "bad5a83e45899a696c36ae1de8602795f9c64e49aaea82a91162c69ba400fb10"
+    }
+  ]
+}
