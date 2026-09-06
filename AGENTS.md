@@ -6,6 +6,8 @@
 
 Use $skill-auto-update on every turn to distill durable feedback into the narrowest existing skill.
 
+公开 GitHub 仓库发布或更新其 README 时，必须在 `README.md` 末尾保留完整的标准营销区块：作者信息、相关链接、联系方式、两张公开二维码图片、致谢与 Star 提示。只要作者信息不完整，就补全该区块；私有仓库或非 GitHub 远端不自动添加，除非用户明确要求。
+
 处理大QMT服务端、`ContextInfo` 生命周期、原生行情、账户、订单或回调时，使用 `bigqmt-helper` 核对大QMT内置模型约束。修改或生成本项目的完整桥接时，使用 `bigqmt-bridge-data`，并以 `qmt_bridge_standard/` 为唯一实现基线。
 
 ## 项目概述
