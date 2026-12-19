@@ -1,8 +1,10 @@
 # 桥接项目开发与交付
 
+生成模型时先按[原生文档索引](../docs/索引.md)查接口，按[模型与外部调用示例](native-bridge.md)区分 1690 和 1693。接入交易功能时另查[账户字段和回调恢复](native-trading.md)。
+
 ## 生成后如何定制
 
-项目代码来源限定为qmt_bridge_standard/。assets/standard_bridge中的9个Python文件直接对应该目录；生成器、Skill测试及使用说明为配套新增内容。根目录的旧桥接、网页和执行器不参与模板生成或后续同步。
+独立生成时以本技能 assets/standard_bridge 的清单为准；生成器、Skill测试及使用说明为配套新增内容。根目录的旧桥接、网页和执行器不参与模板生成或后续同步。
 
 先根据用户当前需求确定：只做外部客户端还是完整服务端；普通/信用账户及直接报单边界；行情周期和目标日期；事件保存方式；独立库的部署配置。已有答案直接使用，不要求用户在聊天粘贴账号或密钥。
 
@@ -41,7 +43,7 @@ broker_trades = client.trades('normal')
 ledger = client.ledger(request_id=request_id, account_type='normal')
 ```
 
-带request_id的orders读取持久化请求；未带时查询柜台。user_order_id、柜台order_id、每笔trade_id、broker_remark和事件event_id不是同一个标识。外部用户号仅通过路由关联，不能用事件游标或委托号防重多笔成交。
+带 request_id 的 orders 读取持久化请求，未带时查询柜台。区分 user_order_id、柜台 order_id、逐笔成交字段 deal_id、broker_remark 和事件 event_id。外部用户号仅通过路由关联，不能用事件游标或委托号防重多笔成交。
 
 DB_PATH必须是部署者指定的独立SQLite路径，父目录预先存在。schema拒绝其他应用库，不迁移私人账本。首次报单前写请求路由；unknown/submitting不能因重启就重报；只有严格匹配的回调/查询恢复才能改变归账事实。完整约束见模板TRADING_AND_EVENTS.md。
 
@@ -70,7 +72,7 @@ process/save_cursor是用户应用待实现函数，不是客户端自带方法�
 
 ## 验证层级
 
-1. 生成后静态检查Python3.6、GBK往返和导入无副作用。
+1. 使用 Python 3.12 实际运行生成项目测试，检查 native_python312、3.6 语法兼容、GBK 往返和导入无副作用。
 2. 隔离测试覆盖账户开关、普通/信用op_type、预演、同号冲突、超时、防重入、部分/重复成交、路由歧义、回滚、SSE、HTTP断线。
 3. 实际服务只读检查health版本/心跳、数据时间与账户配置；默认不发真实订单。
 4. 实际交易验收需要用户相应授权和配置，分别记录预演、提交、柜台状态、原始回调与持久账本。不复制来源项目历史成交作为新部署证明。

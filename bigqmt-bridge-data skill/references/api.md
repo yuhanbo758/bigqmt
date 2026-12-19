@@ -1,10 +1,10 @@
 # 通用大QMT桥接行情合同（API v1）
 
-对照依据是当前项目通用目录的`qmt_bridge_server.py`、`bridge_client.py`及`API.md`。本文件描述HTTP自定义协议，不是大QMT软件的内置HTTP能力。服务端源码版本用于诊断，不硬编码成唯一允许的日期版本。
+对照依据是技能 assets/standard_bridge的`qmt_bridge_server.py`、`bridge_client.py`及`API.md`。本文件描述HTTP自定义协议，不是大QMT软件的内置HTTP能力。服务端源码版本用于诊断，不硬编码成唯一允许的日期版本。
 
-## 唯一支持的项目合同
+## 通用版客户端合同
 
-以下合同仅取自qmt_bridge_standard目录，不将项目根目录实现作为适配来源。
+以下合同仅取自独立模板，不将项目根目录实现作为适配来源。
 
 | 项目 | 通用版 |
 | --- | --- |
@@ -14,7 +14,7 @@
 | 行情市场后缀 | 必须明确SH/SZ/BJ |
 | 历史参数 | fill_data显式传递，subscribe固定false |
 
-只支持标准合同，未实现旧版适配或自动探测其他端口。调用链为HTTP线程入RPC队列，再由大QMT回调线程调用ContextInfo。
+qmt_bridge_client.py 只支持标准合同，国信 1690 详见[国信行情](guoxin.md)，未实现旧版适配或自动探测其他端口。调用链为HTTP线程入RPC队列，再由大QMT回调线程调用ContextInfo。
 
 ## 健康接口
 

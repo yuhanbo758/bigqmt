@@ -29,13 +29,15 @@ def load_templates():
             raise ValueError('模板哈希不一致: ' + name)
         text = raw.decode('utf-8-sig')
         if name.endswith('.py'):
-            # 传入Unicode文本，不让工作区GBK声明将UTF-8误读；仅编译，不执行。
+            # 按开发源码实际字节编译，并额外验证旧版语法。
             ast.parse(text, filename=name, feature_version=(3, 6))
-            compile(text, name, 'exec')
+            compile(raw, name, 'exec')
         if name == 'qmt_bridge_server.py':
-            if not text.startswith('# -*- coding: gbk -*-'):
-                raise ValueError('服务端须保留GBK声明')
-            if text.encode('gbk').decode('gbk') != text:
+            if not text.startswith('# -*- coding: utf-8 -*-'):
+                raise ValueError('开发源码须保留UTF-8声明')
+            deployment = text.replace('coding: utf-8', 'coding: gbk', 1)
+            compile(deployment.encode('gbk'), name, 'exec')
+            if deployment.encode('gbk').decode('gbk') != deployment:
                 raise ValueError('服务端GBK往返失败')
             values = {}
             for node in ast.parse(text).body:

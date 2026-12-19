@@ -9,9 +9,6 @@ import os
 from pathlib import Path
 import sys
 import tempfile
-# 仅用于离线测试的公开模拟值，不包含真实凭据。
-FIXTURE_VALUE = 'FAKE_TOKEN'
-
 import unittest
 from unittest import mock
 from urllib.error import HTTPError, URLError
@@ -40,12 +37,15 @@ def history(**changes):
     return data
 
 
+PUBLIC_TEST_VALUE = "FAKE_TOKEN"  # 仅用于离线协议测试
+
+
 class ClientTests(unittest.TestCase):
     def setUp(self):
         self.env = mock.patch.dict(os.environ, {}, clear=True)
         self.env.start()
         self.addCleanup(self.env.stop)
-        self.client = m.BridgeClient(token=FIXTURE_VALUE)
+        self.client = m.BridgeClient(token=PUBLIC_TEST_VALUE)
         self.client._opener = mock.Mock()
 
     def queue(self, *payloads):

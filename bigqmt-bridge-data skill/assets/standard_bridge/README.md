@@ -11,12 +11,12 @@
 | example_events.py | 独立事件监听，不触发订单 |
 | check_runtime.py | 显式实际服务检查；区分预演、连接与尚未验证的成交 |
 | test_server.py / test_client.py | 假ContextInfo、拦截passorder、临时库的隔离测试 |
-| validate_source.py | 静态编译、Python3.6和GBK往返、显式部署转换 |
+| validate_source.py | 静态编译、Python 3.12 原生编译、3.6 语法与 GBK 往返、显式部署转换 |
 | API.md / TRADING_AND_EVENTS.md | 完整接口、稳定请求号、回调和账本合同 |
 | DEPLOYMENT.md / TESTING.md | 部署配置及分层验证 |
 | GENERATED_MANIFEST.json | 生成时文件SHA256；用户后续修改后需重新验证 |
 
-先阅读DEPLOYMENT.md并配置部署副本。工作区UTF-8，服务端首行GBK声明，部署时必须真正转码。服务器只能在大QMT中运行；外部客户端/示例只使用标准库。
+先阅读DEPLOYMENT.md并配置部署副本。工作区UTF-8，首行声明为 UTF-8。部署时由 validate_source.py 对副本改写声明并真正转码。服务器只能在大QMT中运行；外部客户端/示例只使用标准库。
 
 在本目录离线自检，不连接QMT：
 

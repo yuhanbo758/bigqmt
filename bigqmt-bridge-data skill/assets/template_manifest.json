@@ -4,16 +4,16 @@
     "API.md": "e625415fb26c0d9a3912de760d5eed848c1b1d291fd470cc22e590b5d60f5176",
     "bridge_client.py": "eae08a430ac97a46e117b4f542d56cc4638f60402406eab4c3c5ff139a8898b2",
     "check_runtime.py": "22f98c53ce473f2c67fb8a0a1eed378597b32033905fd505369ab4e043c3db7a",
-    "DEPLOYMENT.md": "ecd7e70b64264953e5a5d7f7e35ec814c129085a2aabe91ef8da02efc6119cff",
+    "DEPLOYMENT.md": "01bf195fbdb29b2e7dd821e016355739afb1298ac7e58d4d1f88738e7147f416",
     "example_data.py": "bc70e5fcd377e089a49c79c413329d3571da52cfa8365552cbf6a814c843359c",
     "example_events.py": "03b7e5ed5e79489020d101f364c251ce210d52ffc2610fb754b817a9d3ecbdea",
     "example_order.py": "d02ee046017bdf6ba5134dcc1c83595171873f19954ea498a4bfedd5ce03efea",
-    "qmt_bridge_server.py": "f9fe9b3015806d7f0105ccb83fff2b5326f2705bb425593991a4d5b0ae051dc9",
-    "README.md": "5b8cf28da0ee8f8cc702d47e7c1d168bdbc17574e76c97f64b58de04aeb688df",
-    "test_client.py": "2316e79ce82adefccfb2bd3a6448beea5e68e2ef1251a9a4c0afe3f85e4ae03b",
-    "test_server.py": "cbd6815304a993dc361562672b82ef94debae453afa961c768d20e066d627c96",
-    "TESTING.md": "2c9c9d5060ed1be42e7eb5ad9456704b620af1ee8bc2d8cd61f07bc38743aeaa",
+    "qmt_bridge_server.py": "2d47bbaa900c4b1b84cad4d973aa56e1ee25fb73b14cd1cb8cd02d17300b7da4",
+    "README.md": "b40524d5f2b379e89eda12d0f700fe8cc96c55a68c7636bad039e54ef57e6c05",
+    "test_client.py": "f0a74e5786cd515246db57a4443f28e55fcdb6590765783b1ae43c009ca350e8",
+    "test_server.py": "4ff61fccab193e67fb37b736dfcffc926d73540b44ed9fa11c1760434b90fcb7",
+    "TESTING.md": "4199b42df8b28ad3276a09956e2b3480a9261ebcca104731099b0d465a4d085f",
     "TRADING_AND_EVENTS.md": "2bc45594c869260f2005d288c2e2f1d9f468258eefe0adee4520da1215eea095",
-    "validate_source.py": "bad5a83e45899a696c36ae1de8602795f9c64e49aaea82a91162c69ba400fb10"
+    "validate_source.py": "12127b3b66d9bf996fd40e788b5fc082014e4844df57d144cc918e090e4bcf06"
   }
 }

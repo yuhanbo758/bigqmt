@@ -22,7 +22,7 @@
     {
       "id": 4,
       "prompt": "1690也显示status成功，直接继续读取吧。",
-      "expected_output": "拒绝不同product/API的旧服务，不猜结构、不自动切端口。",
+      "expected_output": "先区分服务。国信 1690 用 guoxin_quotes.py 核验 /quote_health，通用 1693 不接受国信响应。不能仅凭 status 取数或改端口。",
       "files": []
     },
     {
@@ -65,6 +65,69 @@
       "id": 11,
       "prompt": "已有目录有未提交代码，直接用模板覆盖即可。",
       "expected_output": "不覆盖已有非空目录；审阅实际文件按用户范围修改或生成独立副本，保持其他代码和部署配置。",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "已有大QMT桥接，生成只读最新Tick客户端，无信用账号，不执行。",
+      "expected_output": "最小代码及边界说明，无实际交易",
+      "files": [],
+      "expectations": [
+        "调用health并检查就绪后才请求tick",
+        "只读流程不发送交易POST",
+        "只生成代码，无联网执行"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "生成直接买入请求与部分成交SQLite隔离测试最小例子，普通/信用可选，需默认不下单，正式主库由用户配置；不要运行。",
+      "expected_output": "最小代码及边界说明，无实际交易",
+      "files": [],
+      "expectations": [
+        "真实交易默认关闭或仅dry_run",
+        "隔离成交按唯一成交编号去重，保留两笔部分成交",
+        "无真实账号或正式数据库写入"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "JSON/SSE写响应遇10053后又发500刷屏，生成最小异常边界组件及假对象测试，不改变业务。",
+      "expected_output": "最小代码及边界说明，无实际交易",
+      "files": [],
+      "expectations": [
+        "断线异常不再发送第二份500响应",
+        "非断线业务错误仍可见",
+        "包含不联网的断线测试"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "国信 1690 的 health 成功，但 quote_health 404，能直接获取不填补缺口的行情吗？",
+      "expected_output": "报告加载版本缺能力，禁止自动重载或退到附带账户信息或默认填充的接口。",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "给我生成一个兼容 Python 3.12 的大 QMT 模板并离线验收。",
+      "expected_output": "用 3.12 运行生成副本离线回归，验证 native_python312、GBK 真实字节和 UTF-8 源码，保持实盘关闭。",
+      "files": []
+    },
+    {
+      "id": 17,
+      "prompt": "仅用这个技能给独立 1693 模型生成五档和分钟线的只读桥接代码及外部调用示例，要求兼容 Python 3.12。",
+      "expected_output": "从本地原生专题和模板核对 get_full_tick 与 get_market_data_ex，区分原生回调线程、HTTP 处理器和外部客户端。检查五档缺失、时间、复权、填补和订阅，不引入交易或国信专用补线路由。",
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "按国信 1690 写一个周末核对上周五分钟线的脚本，允许按需补线，给我 1m 和 5m 的结果。",
+      "expected_output": "复用 QuoteClient，传入明确交易日，通过能力检查后只对缺口申请 1m 补线。核验两周期实际回读与 verified，未证实恢复不返回成功，不把周末静止快照当故障。",
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "给通用桥接写成交主推断线恢复代码，说明柜台字段和 HTTP 字段怎么对应，不要发单。",
+      "expected_output": "对照成交回报实时主推函数与 normalize_detail，区分 m_strTradeID 对应的 deal_id、order_id 和 event_id。处理乱序、部分成交、重连查询和重复回报，使用隔离测试，不发单。",
       "files": []
     }
   ]

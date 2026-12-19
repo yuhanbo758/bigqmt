@@ -1,0 +1,4 @@
+interface:
+  display_name: "大 QMT 行情与桥接开发"
+  short_description: "查询国信行情，按内置文档生成和排查 Python 3.12 大 QMT 桥接代码"
+  default_prompt: "使用 $bigqmt-bridge-data 检查当前大 QMT 行情桥接的可用性和支持的周期。"

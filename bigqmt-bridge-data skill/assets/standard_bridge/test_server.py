@@ -13,9 +13,6 @@ import queue
 import sqlite3
 import threading
 import types
-# 仅用于离线测试的公开模拟值，不包含真实凭据。
-FIXTURE_VALUE = 'FAKE_TOKEN'
-
 import unittest
 from collections import deque
 from tempfile import TemporaryDirectory
@@ -25,13 +22,14 @@ SOURCE = pathlib.Path(__file__).with_name('qmt_bridge_server.py')
 
 
 def load_server():
-    # 工作区UTF8与部署GBK声明不同；只规范内存首行，不改服务端文件。
     source = SOURCE.read_text(encoding='utf-8').splitlines(True)
-    source[0] = '# -*- coding: utf-8 -*-\n'
     module = types.ModuleType('isolated_standard_server')
     module.__file__ = str(SOURCE)
     exec(compile(''.join(source), str(SOURCE), 'exec'), module.__dict__)
     return module
+
+
+PUBLIC_TEST_VALUE = "FAKE_TOKEN"  # 仅用于离线协议测试
 
 
 class FrozenDatetime(dt.datetime):
@@ -803,7 +801,7 @@ class ServerTests(unittest.TestCase):
                 h = self.handler(path,method,body,headers)
                 h.dispatch()
                 h.send_response.assert_called_once_with(status)
-        self.s.BRIDGE_ACCESS_TOKEN = FIXTURE_VALUE
+        self.s.BRIDGE_ACCESS_TOKEN = PUBLIC_TEST_VALUE
         h = self.handler(); h.dispatch(); h.send_response.assert_called_once_with(401)
         h = self.handler(headers={'X-QMT-Bridge-Token':'FAKE_TOKEN'})
         h.dispatch(); h.send_response.assert_called_once_with(200)

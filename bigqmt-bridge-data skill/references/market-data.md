@@ -4,7 +4,7 @@
 
 ## 先核对合同
 
-默认连接 `http://127.0.0.1:1693`，不扫描或自动切换端口。本Skill客户端现在只支持通用版：`product=qmt_bridge_standard`、`api_version=1`。原项目1690/1692的旧桥接合同不同，明确拒绝，不能因为修改base-url就认定兼容。
+默认连接 `http://127.0.0.1:1693`，不扫描或自动切换端口。本页的 qmt_bridge_client.py 只支持通用版：`product=qmt_bridge_standard`、`api_version=1`。国信 1690 使用单独的 [只读入口](guoxin.md)，禁止改端口混用。
 
 每次行情方法自动先检查产品、API、`market_data`能力、`runtime_ready=true`和`rpc_ready=true`。缺少RPC心跳同样停止，提示更新/重载服务；单独health可输出未就绪诊断，但CLI返回非零。不要求启用账户或配置数据库，纯行情双账户关闭即可。
 

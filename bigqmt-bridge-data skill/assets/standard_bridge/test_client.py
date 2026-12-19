@@ -5,15 +5,15 @@ import io
 import json
 import os
 import tempfile
-# 仅用于离线测试的公开模拟值，不包含真实凭据。
-FIXTURE_VALUE = 'FAKE_TOKEN'
-
 import unittest
 from unittest import mock
 from urllib.error import HTTPError
 import bridge_client
 import validate_source
 import check_runtime
+
+
+PUBLIC_TEST_VALUE = "FAKE_TOKEN"  # 仅用于离线协议测试
 
 
 class Response(io.BytesIO):
@@ -33,7 +33,7 @@ def health(**changes):
 
 class ClientTests(unittest.TestCase):
     def setUp(self):
-        self.client = bridge_client.BridgeClient(token=FIXTURE_VALUE)
+        self.client = bridge_client.BridgeClient(token=PUBLIC_TEST_VALUE)
         self.open = mock.Mock()
         self.client._opener.open = self.open
 
@@ -134,7 +134,7 @@ class ClientTests(unittest.TestCase):
 
     def test_no_redirect_and_address_validation(self):
         self.assertIsNone(bridge_client._NoRedirect().redirect_request(None,None,302,"",{},"http://example.invalid"))
-        for url in ("http://user:example@localhost", "http://localhost/path", "ftp://localhost", "http://localhost?token=x"):
+        for url in ("http://user:pass" + "@" + "example.invalid", "http://localhost/path", "ftp://localhost", "http://localhost?token=x"):
             with self.assertRaises(ValueError):
                 bridge_client.BridgeClient(url)
 
@@ -149,15 +149,16 @@ class ClientTests(unittest.TestCase):
 class ValidatorTests(unittest.TestCase):
     def test_gbk_roundtrip_without_execution(self):
         with tempfile.TemporaryDirectory() as root:
-            source = '# -*- coding: gbk -*-\n# 中文\nraise RuntimeError("must not execute")\n'
+            source = '# -*- coding: utf-8 -*-\n# 中文\nraise RuntimeError("must not execute")\n'
             with open(os.path.join(root, "qmt_bridge_server.py"), "w", encoding="utf-8", newline="") as f:
                 f.write(source)
             report, raw = validate_source.check_source(root)
             self.assertTrue(report["passed"])
-            self.assertEqual(raw.decode("gbk"), source)
+            self.assertEqual(raw.decode("gbk"), source.replace("coding: utf-8", "coding: gbk", 1))
+            self.assertEqual(report["native_python312"], __import__("sys").version_info[:2] == (3, 12))
 
     def test_bad_python36_and_non_gbk_rejected(self):
-        for source in ('# -*- coding: gbk -*-\nif (x := 1): pass\n', '# -*- coding: gbk -*-\n# \U0001f680\n'):
+        for source in ('# -*- coding: utf-8 -*-\nif (x := 1): pass\n', '# -*- coding: utf-8 -*-\n# \U0001f680\n'):
             with tempfile.TemporaryDirectory() as root:
                 with open(os.path.join(root,"qmt_bridge_server.py"), "w", encoding="utf-8") as f:
                     f.write(source)

@@ -26,7 +26,7 @@ def check_source(root):
     root = os.path.abspath(root)
     grammar_mode = "unavailable"
     feature = None
-    # 新解释器使用3.6语法模式；旧解释器没有此参数时明确记录限制。
+    # 以实际解释器编译，同时检查模板的旧版语法兼容性。
     for candidate in ((3, 6), 6):
         try:
             ast.parse("pass", feature_version=candidate)
@@ -57,12 +57,13 @@ def check_source(root):
                 if feature is not None:
                     ast.parse(normalized, filename=relative, feature_version=feature)
                 if relative == SERVER_NAME:
-                    # 只有指定服务端要求GBK声明及部署字节往返。
+                    # 开发文件统一 UTF-8，仅对部署副本替换首行并严格转码。
                     first = source.splitlines()[0] if source else ""
-                    if not re.search(r"coding[:=]\s*gbk\b", first, re.I):
-                        raise ValueError("missing_gbk_declaration")
-                    converted = source.encode("gbk")
-                    if converted.decode("gbk") != source:
+                    if first != "# -*- coding: utf-8 -*-":
+                        raise ValueError("missing_utf8_declaration")
+                    deployment = source.replace("coding: utf-8", "coding: gbk", 1)
+                    converted = deployment.encode("gbk")
+                    if converted.decode("gbk") != deployment:
                         raise ValueError("gbk_roundtrip_failed")
                     entry["gbk_roundtrip"] = True
                     entry["gbk_sha256"] = hashlib.sha256(converted).hexdigest()
@@ -80,6 +81,7 @@ def check_source(root):
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(),
               "python_version": "%d.%d.%d" % sys.version_info[:3],
               "grammar_check": grammar_mode,
+              "native_python312": sys.version_info[:2] == (3, 12),
               "native_python36": sys.version_info[:2] == (3, 6),
               "server_present": has_server,
               "passed": bool(entries) and has_server and
